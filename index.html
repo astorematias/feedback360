@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback 360°</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde-goethe: #004B23;
+      --dorado-goethe: #C5A059;
+      --gris-fondo: #F8F9FA;
+      --texto-oscuro: #2D3142;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--gris-fondo);
+      color: var(--texto-oscuro);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      padding: 30px 15px;
+      box-sizing: border-box;
+    }
+
+    .header-form {
+      text-align: center;
+      margin-bottom: 25px;
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      border-top: 5px solid var(--verde-goethe);
+    }
+
+    .logo {
+      max-width: 160px;
+      height: auto;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--verde-goethe);
+      margin: 0 0 8px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--dorado-goethe);
+      margin: 0;
+    }
+
+    .frase-invariable {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--verde-goethe);
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      border: 2px solid #E2E8F0;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      color: var(--texto-oscuro);
+      background-color: #FFF;
+      outline: none;
+    }
+
+    .slider-container {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      margin-bottom: 20px;
+    }
+
+    .slider-track {
+      display: flex;
+      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+      width: 100%;
+    }
+
+    .slide {
+      min-width: 100%;
+      box-sizing: border-box;
+      padding: 30px 25px;
+    }
+
+    .pregunta-texto {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 25px;
+      color: var(--verde-goethe);
+    }
+
+    .opciones-grupo {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      padding: 14px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .radio-option:hover {
+      background: #F1F5F9;
+      border-color: var(--dorado-goethe);
+    }
+
+    .radio-option input[type="radio"] {
+      margin-right: 14px;
+      accent-color: var(--verde-goethe);
+      transform: scale(1.2);
+    }
+
+    .radio-option.seleccionado {
+      background: #E6F4EA;
+      border-color: var(--verde-goethe);
+      font-weight: 600;
+    }
+
+    .navigation-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 5px;
+    }
+
+    .btn-nav {
+      background-color: var(--verde-goethe);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-nav:disabled {
+      background-color: #CBD5E1;
+      cursor: not-allowed;
+    }
+
+    #indicadorPasos {
+      font-size: 14px;
+      font-weight: 600;
+      color: #64748B;
+    }
+
+    .btn-submit {
+      background-color: var(--dorado-goethe);
+      color: #FFFFFF;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mensaje {
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 600;
+      margin-top: 20px;
+    }
+
+    .mensaje.exito { background-color: #D1E7DD; color: #0F5132; }
+    .mensaje.error { background-color: #F8D7DA; color: #842029; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <div class="header-form">
+      <img src="https://goethe.edu.ar/wp-content/uploads/2020/03/goethe-schule.svg" alt="Logo Goethe-Schule" class="logo">
+      <h1>Feedback 360°</h1>
+      <h2 id="nombreObservado">Cargando profesional...</h2>
+    </div>
+    
+    <div id="error-url" class="mensaje error" style="display:none;"></div>
+
+    <div id="flujo-formulario" style="display:none;">
+      <div class="card" id="card-identificacion">
+        <label for="selectObservador"><b>Para comenzar, por favor dinos quién eres:</b></label>
+        <select id="selectObservador" onchange="activarCuestionario()">
+          <option value="">-- Selecciona tu nombre (Observador) --</option>
+        </select>
+      </div>
+
+      <div id="bloque-preguntas-wrapper" style="display:none;">
+        <p class="frase-invariable">¿Qué tan de acuerdo está con las siguientes frases?</p>
+        
+        <form id="formularioDinamico" onsubmit="enviarFormulario(event)">
+          <div class="slider-container">
+            <div class="slider-track" id="sliderTrack"></div>
+          </div>
+
+          <div class="navigation-controls">
+            <button type="button" id="btnPrev" class="btn-nav" onclick="cambiarPregunta(-1)" disabled>&#10094; Anterior</button>
+            <span id="indicadorPasos">Pregunta 1 de X</span>
+            <button type="button" id="btnNext" class="btn-nav" onclick="cambiarPregunta(1)">Siguiente &#10095;</button>
+            <button type="submit" id="btnEnviar" class="btn-submit" style="display:none;">Enviar Evaluación</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="mensajeFinal" class="mensaje" style="display:none;"></div>
+  </div>
+
+  <script>
+    // ⚠️ REEMPLAZA ESTA URL CON TU MACRO DE GOOGLE DESPLEGADA
+    const BASE_API_URL = "URL_DE_TU_SCRIPT_DE_GOOGLE"; 
+
+    // Obtener ID de la URL real (?id=PA)
+    const urlParams = new URLSearchParams(window.location.search);
+    const idObservadoURL = urlParams.get('id');
+    
+    let datosGlobales = {};
+    let preguntasCache = [];
+    let opcionesCache = [];
+    let indiceActual = 0;
+
+    window.onload = function() {
+      if (!idObservadoURL) {
+        mostrarError("Error: Falta el ID del profesional en la URL (?id=...)");
+        return;
+      }
+
+      fetch(`${BASE_API_URL}?id=${idObservadoURL}`)
+        .then(response => response.json())
+        .then(resultado => {
+          if (resultado.error) {
+            mostrarError(resultado.error);
+            return;
+          }
+
+          datosGlobales.idObservado = resultado.meta.idObservado;
+          datosGlobales.nombreObservado = resultado.meta.nombreObservado;
+          document.getElementById("nombreObservado").textContent = resultado.meta.nombreObservado;
+          
+          preguntasCache = resultado.preguntas;
+          opcionesCache = resultado.opciones;
+
+          const select = document.getElementById("selectObservador");
+          for (let id in resultado.observadores) {
+            let opt = document.createElement("option");
+            opt.value = id;
+            opt.textContent = resultado.observadores[id];
+            select.appendChild(opt);
+          }
+
+          document.getElementById("flujo-formulario").style.display = "block";
+        })
+        .catch(err => mostrarError("Error de conexión con el servidor. Verifica los accesos del script."));
+    };
+
+    function mostrarError(msg) {
+      let errDiv = document.getElementById("error-url");
+      errDiv.textContent = msg;
+      errDiv.style.display = "block";
+      document.getElementById("nombreObservado").textContent = "Error";
+    }
+
+    function activarCuestionario() {
+      let selectEv = document.getElementById("selectObservador");
+      if (!selectEv.value) {
+        document.getElementById("bloque-preguntas-wrapper").style.display = "none";
+        return;
+      }
+      datosGlobales.idObservador = selectEv.value;
+      datosGlobales.nombreObservador = selectEv.options[selectEv.selectedIndex].text;
+
+      renderizarCarrusel();
+      document.getElementById("bloque-preguntas-wrapper").style.display = "block";
+    }
+
+    function renderizarCarrusel() {
+      const track = document.getElementById("sliderTrack");
+      track.innerHTML = "";
+      indiceActual = 0;
+
+      preguntasCache.forEach((pregunta, idx) => {
+        let slide = document.createElement("div");
+        slide.className = "slide";
+
+        let qTitle = document.createElement("div");
+        qTitle.className = "pregunta-texto";
+        qTitle.innerHTML = `<strong>${idx + 1}.</strong> ${pregunta}`;
+        slide.appendChild(qTitle);
+
+        let opcionesDiv = document.createElement("div");
+        opcionesDiv.className = "opciones-grupo";
+
+        opcionesCache.forEach(opc => {
+          let label = document.createElement("label");
+          label.className = "radio-option";
+
+          let radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = `pregunta_${idx}`;
+          radio.value = opc.valor;
+          radio.setAttribute("data-texto", opc.texto);
+          radio.setAttribute("data-pregunta", pregunta);
+          radio.required = true;
+          
+          radio.onchange = function() {
+            // Quitar clase seleccionado de los hermanos y aplicarla al actual
+            let hermanos = opcionesDiv.querySelectorAll('.radio-option');
+            hermanos.forEach(h => h.classList.remove('seleccionado'));
+            label.classList.add('seleccionado');
+            actualizarBotonesNavegacion();
+          };
+
+          label.appendChild(radio);
+          label.appendChild(document.createTextNode(` ${opc.texto}`));
+          opcionesDiv.appendChild(label);
+        });
+
+        slide.appendChild(opcionesDiv);
+        track.appendChild(slide);
+      });
+
+      actualizarSliderPosicion();
+    }
+
+    function cambiarPregunta(direccion) {
+      let nuevoIndice = indiceActual + direccion;
+      if (nuevoIndice >= 0 && nuevoIndice < preguntasCache.length) {
+        indiceActual = nuevoIndice;
+        actualizarSliderPosicion();
+      }
+    }
+
+    function actualizarSliderPosicion() {
+      const track = document.getElementById("sliderTrack");
+      track.style.transform = `translateX(-${indiceActual * 100}%)`;
+      actualizarBotonesNavegacion();
+    }
+
+    function actualizarBotonesNavegacion() {
+      document.getElementById("btnPrev").disabled = (indiceActual === 0);
+      document.getElementById("indicadorPasos").textContent = `Pregunta ${indiceActual + 1} de ${preguntasCache.length}`;
+
+      let esUltima = (indiceActual === preguntasCache.length - 1);
+      if (esUltima) {
+        document.getElementById("btnNext").style.display = "none";
+        document.getElementById("btnEnviar").style.display = "inline-block";
+      } else {
+        document.getElementById("btnNext").style.display = "inline-block";
+        document.getElementById("btnEnviar").style.display = "none";
+      }
+    }
+
+    function enviarFormulario(e) {
+      e.preventDefault();
+      
+      let respuestasPayload = [];
+      for (let i = 0; i < preguntasCache.length; i++) {
+        let seleccionado = document.querySelector(`input[name="pregunta_${i}"]:checked`);
+        if (!seleccionado) {
+          indiceActual = i;
+          actualizarSliderPosicion();
+          alert(`Por favor, responde la pregunta ${i + 1} antes de enviar.`);
+          return;
+        }
+        respuestasPayload.push({
+          pregunta: seleccionado.getAttribute("data-pregunta"),
+          respuestaTexto: seleccionado.getAttribute("data-texto"),
+          valor: seleccionado.value
+        });
+      }
+
+      document.getElementById("btnEnviar").disabled = true;
+      document.getElementById("btnEnviar").textContent = "Enviando...";
+      datosGlobales.respuestas = respuestasPayload;
+
+      // Envío nativo HTTP POST a la API de Google Sheets sin redirecciones molestas
+      fetch(BASE_API_URL, {
+        method: "POST",
+        mode: "no-cors", // Evita problemas de CORS con Google Script en navegadores
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(datosGlobales)
+      })
+      .then(() => {
+        document.getElementById("flujo-formulario").style.display = "none";
+        let finalDiv = document.getElementById("mensajeFinal");
+        finalDiv.className = "mensaje exito";
+        finalDiv.textContent = "¡Tu evaluación ha sido guardada con éxito!";
+        finalDiv.style.display = "block";
+      })
+      .catch(err => {
+        alert("Ocurrió un error al enviar. Inténtalo de nuevo.");
+        document.getElementById("btnEnviar").disabled = false;
+        document.getElementById("btnEnviar").textContent = "Enviar Evaluación";
+      });
+    }
+  </script>
+</body>
+</html>
